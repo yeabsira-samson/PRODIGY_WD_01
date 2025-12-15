@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stop Watch</title>
+    <link rel="stylesheet" href="stopwatch.css">
+</head>
+<body>
+    <div class="container">
+        <div class="time">
+            <div class="section" id="hours">
+                <div class="flip"></div>
+                <div class="flip"></div>
+            </div>
+            <span class="colon">:</span>
+            
+            <div class="section" id="minutes">
+                <div class="flip"></div>
+                <div class="flip"></div>
+            </div>
+            <span class="colon">:</span>
+            
+            <div class="section" id="seconds">
+                <div class="flip"></div>
+                <div class="flip"></div>
+            </div>
+        </div>
+        
+        <div class="controls">
+            <button onclick="start()">Start</button>
+            <button onclick="pause()">Pause</button>
+            <button onclick="reset()">Reset</button>
+            <button onclick="lap()" >Lap</button>
+        </div>
+    </div>
+</body>
+</html>
+<script src="stopwatch.js"></script>

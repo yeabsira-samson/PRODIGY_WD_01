@@ -1,0 +1,252 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background: linear-gradient(135deg, #1a1a2e, #16213e);
+    font-family: 'Arial', sans-serif;
+    padding: 20px;
+}
+
+.container {
+    text-align: center;
+    background: rgba(0, 0, 0, 0.8);
+    padding: 2rem;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    width: 100%;
+    max-width: 900px;
+    min-width: 300px;
+}
+
+.time {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 2rem;
+    height: 150px;
+}
+
+.section {
+    display: flex;
+    gap: 0.2rem;
+}
+
+
+.flip {
+    position: relative;
+    width: clamp(40px, 8vw, 70px);
+   height: clamp(80px, 16vw, 140px); 
+    background: #0f0f1a;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
+}
+
+
+.flip::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: #333;
+    z-index: 10;
+    box-shadow: 0 0 3px rgba(0, 0, 0, 0.8);
+    transform: translateY(-0.5px);
+}
+
+.top, .bottom {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+}
+
+.top {
+    top: 0;
+    background: #1a1a2e;
+    border-radius: 8px 8px 0 0;
+}
+
+.bottom {
+    bottom: 0;
+    background: #151525;
+    border-radius: 0 0 8px 8px;
+   
+}
+
+
+.number-full {
+    position: absolute;
+    width: 100%;
+    height: 200%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: clamp(4rem, 9vw, 6rem);
+    font-weight: 700;
+    color: #00ff9d;
+    text-shadow: 0 0 10px rgba(0, 255, 157, 0.5);
+    font-family: 'Courier New', monospace;
+    line-height: 1;
+}
+
+
+.top .number-full {
+    top :0;
+    clip-path: polygon(0 0, 100% 0, 100% 50%, 0 50%);
+    transform: translateY(0%);
+    
+}
+
+
+.bottom .number-full{
+    bottom : 0;
+    clip-path: polygon(0 50%, 100% 50%, 100% 100%, 0 100%);
+    transform: translateY(50%);
+    
+}
+
+span {
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    color: #00ff9d;
+    text-shadow: 0 0 10px rgba(0, 255, 157, 0.5);
+    margin: 0 0.2rem;
+    font-weight: 700;
+    display: inline-block;
+    min-width: 15px;
+}
+
+.controls {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+button {
+    padding: clamp(0.7rem, 2vw, 1rem) clamp(1.5rem, 4vw, 2.5rem);
+    font-size: clamp(0.9rem, 2vw, 1.2rem);
+    font-weight: 600;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    min-width: 100px;
+    flex: 1;
+    max-width: 200px;
+}
+
+button:nth-child(1) {
+    background: linear-gradient(to right, #00b09b, #96c93d);
+    color: white;
+}
+
+button:nth-child(2) {
+    background: linear-gradient(to right, #ff416c, #ff4b2b);
+    color: white;
+}
+
+button:nth-child(3) {
+    background: linear-gradient(to right, #2193b0, #6dd5ed);
+    color: white;
+}
+button:nth-child(4) {
+    background: linear-gradient(to right, #ff7e5f, #feb47b);
+    color: white;
+}
+button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+}
+
+button:active {
+    transform: translateY(0);
+}
+
+
+@keyframes flipTop {
+    0% { transform: rotateX(0); opacity: 1; }
+    50% { transform: rotateX(-90deg); opacity: 0.3; }
+    100% { transform: rotateX(0); opacity: 1; }
+}
+
+@keyframes flipBottom {
+    0% { transform: translateY(-50%) rotateX(0); opacity: 1; }
+    50% { transform: translateY(-50%) rotateX(90deg); opacity: 0.3; }
+    100% { transform: translateY(-50%) rotateX(0); opacity: 1; }
+}
+
+.flip.changing .top {
+    animation: flipTop 0.6s ease;
+}
+
+.flip.changing .bottom {
+    animation: flipBottom 0.6s ease;
+}
+
+
+@media (max-width: 768px) {
+    .container {
+        padding: 1.5rem;
+    }
+    
+    .time {
+        gap: 0.3rem;
+    }
+    
+    .flip {
+        width: clamp(35px, 10vw, 50px);
+        height: clamp(50px, 14vw, 70px);
+    }
+    
+    .number-full {
+        font-size: clamp(3rem, 8vw, 4.5rem);
+    }
+    
+    span {
+        margin: 0 0.1rem;
+        font-size: clamp(1.5rem, 4vw, 2.5rem);
+    }
+    
+    .controls {
+        gap: 0.8rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .container {
+        padding: 1rem;
+    }
+    
+    .flip {
+        width: 30px;
+        height: 45px;
+    }
+    
+    .number-full {
+        font-size: 2.5rem;
+    }
+    
+    span {
+        font-size: 1.8rem;
+    }
+    
+    button {
+        min-width: 80px;
+        padding: 0.6rem 1rem;
+        font-size: 0.9rem;
+    }
+}
