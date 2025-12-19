@@ -198,37 +198,116 @@ button:active {
 }
 
 
+/* Add these media queries at the end of your existing CSS */
+
+/* Tablet and below */
+/* Add this at the end of your existing CSS, after your current media queries */
+
+/* First, let's fix the order - make sure largest to smallest */
+/* Tablet and below */
 @media (max-width: 768px) {
     .container {
         padding: 1.5rem;
+        border-radius: 15px;
+        margin: 10px;
+        max-width: 95%;
     }
     
     .time {
+        height: 120px;
         gap: 0.3rem;
+        margin-bottom: 1.5rem;
+    }
+    
+    .section {
+        gap: 0.1rem;
     }
     
     .flip {
-        width: clamp(35px, 10vw, 50px);
-        height: clamp(50px, 14vw, 70px);
+        width: 45px;
+        height: 65px;
+        border-radius: 6px;
     }
     
     .number-full {
-        font-size: clamp(3rem, 8vw, 4.5rem);
+        font-size: 2.8rem;
+        font-weight: 600;
     }
     
     span {
+        font-size: 1.8rem;
         margin: 0 0.1rem;
-        font-size: clamp(1.5rem, 4vw, 2.5rem);
+        min-width: 10px;
     }
     
     .controls {
         gap: 0.8rem;
+        flex-wrap: wrap;
+    }
+    
+    button {
+        min-width: 120px;
+        padding: 0.8rem 1rem;
+        font-size: 0.9rem;
+        letter-spacing: 0.5px;
     }
 }
 
+/* Mobile phones */
+@media (max-width: 576px) {
+    body {
+        padding: 10px;
+        align-items: flex-start;
+        padding-top: 20px;
+    }
+    
+    .container {
+        padding: 1.2rem;
+        width: 100%;
+    }
+    
+    .time {
+        height: 90px;
+        gap: 0.15rem;
+        margin-bottom: 1.2rem;
+    }
+    
+    .flip {
+        width: 35px;
+        height: 52px;
+    }
+    
+    .number-full {
+        font-size: 2.2rem;
+    }
+    
+    span {
+        font-size: 1.6rem;
+        margin: 0 2px;
+    }
+    
+    .controls {
+        gap: 0.6rem;
+    }
+    
+    button {
+        min-width: 100px;
+        padding: 0.7rem;
+        font-size: 0.85rem;
+    }
+}
+
+/* Small phones */
 @media (max-width: 480px) {
     .container {
         padding: 1rem;
+        border-radius: 10px;
+    }
+    
+    .time {
+        height: 80px;
+        gap: 0.1rem;
+        margin-bottom: 1rem;
     }
     
     .flip {
@@ -237,16 +316,120 @@ button:active {
     }
     
     .number-full {
-        font-size: 2.5rem;
+        font-size: 1.9rem;
     }
     
     span {
-        font-size: 1.8rem;
+        font-size: 1.4rem;
+        margin: 0 1px;
+    }
+    
+    .controls {
+        flex-direction: column;
+        align-items: center;
+        gap: 0.5rem;
     }
     
     button {
-        min-width: 80px;
-        padding: 0.6rem 1rem;
-        font-size: 0.9rem;
+        width: 100%;
+        max-width: 200px;
+        min-width: auto;
+        padding: 0.6rem;
+    }
+}
+
+/* Extra small phones */
+@media (max-width: 360px) {
+    .container {
+        padding: 0.8rem;
+    }
+    
+    .time {
+        height: 70px;
+    }
+    
+    .flip {
+        width: 26px;
+        height: 39px;
+    }
+    
+    .number-full {
+        font-size: 1.7rem;
+    }
+    
+    span {
+        font-size: 1.2rem;
+    }
+    
+    button {
+        max-width: 180px;
+        padding: 0.55rem;
+        font-size: 0.8rem;
+    }
+}
+
+/* Fix for very very small screens */
+@media (max-width: 320px) {
+    .time {
+        height: 65px;
+    }
+    
+    .flip {
+        width: 23px;
+        height: 34px;
+    }
+    
+    .number-full {
+        font-size: 1.5rem;
+    }
+    
+    span {
+        font-size: 1.1rem;
+    }
+    
+    .container {
+        padding: 0.6rem;
+    }
+}
+
+/* Landscape orientation fix */
+@media (max-height: 500px) and (orientation: landscape) {
+    body {
+        align-items: center;
+        padding: 5px;
+    }
+    
+    .container {
+        padding: 1rem;
+        max-width: 90%;
+    }
+    
+    .time {
+        height: 70px;
+        margin-bottom: 1rem;
+    }
+    
+    .flip {
+        width: 35px;
+        height: 50px;
+    }
+    
+    .number-full {
+        font-size: 2rem;
+    }
+    
+    span {
+        font-size: 1.5rem;
+    }
+    
+    .controls {
+        flex-direction: row;
+        gap: 0.5rem;
+    }
+    
+    button {
+        padding: 0.5rem 0.8rem;
+        min-width: 90px;
+        font-size: 0.8rem;
     }
 }
